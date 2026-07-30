@@ -1,0 +1,56 @@
+defaults:
+  - task: square_image_abs
+  - ema: ema
+  - monitoring
+  - data_loader/image@_global_
+  - training: training
+  - coupling: last_horizon
+  - optimizer: adam
+  - policy: temporal_policy
+  - override policy/inner_model: unet
+  - override policy/interpolant: linear_forecast
+  - override policy/obs_encoder: multi_image_obs_encoder
+  - _self_
+
+name: train_temporal_policy_unet_image
+_target_: temporal_policy.workspace.train_workspace.TrainWorkspace
+
+shape_meta: ${task.shape_meta}
+# checks if coupling key provided
+has_coupling: ${eval:'${oc.select:coupling,false} != False'}
+action_0_as_obs: True
+
+policy:
+  inner_model:
+    diffusion_step_embed_dim: 128
+    use_initial: True
+    residual_initial: False
+    down_dims: [256, 512]
+    # down_dims: [512, 1024, 2048]
+    dropout_p: 0.0
+
+  inference_sde_epsilon_coefficient: 0.0
+
+  interpolant:
+    sde_epsilon_coefficient: 1.0
+
+task_name: ${task.name}
+exp_name: "default"
+
+
+horizon: 16
+n_obs_steps: 2
+n_action_steps: 8
+n_latency_steps: 0
+num_inference_steps: 10
+
+# only for real-wam
+# checkpoint:
+#   topk:
+#     monitor_key: train_loss
+#     mode: min
+#     k: 10
+#     format_str: 'epoch={epoch:04d}-train_loss={train_loss:.3f}.ckpt'
+#   save_last_snapshot: False
+
+

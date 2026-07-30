@@ -1,0 +1,48 @@
+
+device: "cuda:0"
+seed: 42
+debug: False
+# optimization
+lr_scheduler: cosine
+lr_warmup_steps: 500
+num_epochs: 4500
+gradient_accumulate_every: 1
+# EMA destroys performance when used with BatchNorm
+# replace BatchNorm with GroupNorm.
+use_ema: True
+freeze_encoder: False
+# training loop control
+# in epochs
+rollout_every: 50
+checkpoint_every: 50
+val_every: 1
+sample_every: 5
+# steps per epoch
+max_train_steps: null
+max_val_steps: null
+# misc
+tqdm_interval_sec: 1.0
+use_amp: True
+
+profile: False
+
+profiler:
+  schedule:
+    wait: 2
+    warmup: 2
+    active: 6
+    repeat: 5
+  activities:
+    - CPU
+    - CUDA
+  record_shapes: true
+  profile_memory: true
+  with_stack: true
+  trace_dir: "profiler_traces"
+
+
+torch_compile: False
+
+torch_compile_options:
+  mode: max-autotune
+  fullgraph: true

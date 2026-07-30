@@ -1,0 +1,41 @@
+defaults:
+  - robomimic_default
+  - _self_
+
+name: transport_lowdim
+
+shape_meta:
+  # acceptable types: rgb, low_dim
+  obs:
+    object:
+      shape: [41]
+    robot0_eef_pos:
+      shape: [3]
+      type: action_0
+    robot0_eef_quat:
+      shape: [4]
+      type: action_0
+    robot0_gripper_qpos:
+      shape: [2]
+      type: action_0
+    robot1_eef_pos:
+      shape: [3]
+      type: action_0
+    robot1_eef_quat:
+      shape: [4]
+      type: action_0
+    robot1_gripper_qpos:
+      shape: [2]
+      type: action_0
+  action: 
+    shape: [20]
+
+
+task_name: transport
+dataset_type: ph
+dataset_path: data/robomimic/${task.task_name}/${task.dataset_type}/low_dim_abs_v15.hdf5
+abs_action: True
+
+env_runner:
+  max_steps: 700
+

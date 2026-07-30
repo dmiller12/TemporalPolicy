@@ -1,0 +1,2 @@
+_target_: temporal_policy.model.diffusion.scaling.Absolute
+_recursive_: False

@@ -1,0 +1,27 @@
+defaults:
+  - robomimic_default
+  - _self_
+
+name: lift_lowdim
+
+shape_meta:
+  obs:
+    object:
+      shape: [10]
+    robot0_eef_pos:
+      shape: [3]
+      type: action_0
+    robot0_eef_quat:
+      shape: [4]
+      type: action_0
+    robot0_gripper_qpos:
+      shape: [2]
+      type: action_0
+  action: 
+    shape: [10]
+
+task_name: lift
+dataset_type: ph
+dataset_path: data/robomimic/${task.task_name}/${task.dataset_type}/low_dim_abs_v15.hdf5
+abs_action: True
+

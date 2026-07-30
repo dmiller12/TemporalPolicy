@@ -1,0 +1,4 @@
+_target_: temporal_policy.model.diffusion.flatten_time.FlattenTime
+input_shape: ${shape_meta.obs}
+time_dim: ${n_obs_steps}
+has_coupling: ${has_coupling}

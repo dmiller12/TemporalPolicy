@@ -1,0 +1,16 @@
+_target_: temporal_policy.policy.diffusion_policy.DiffusionPolicy
+_recursive_: False
+
+defaults:
+  - inner_model: ??
+  - obs_encoder: ??
+  - noise_scheduler: DDPM
+  - _self_
+
+
+shape_meta: ${shape_meta}
+horizon: ${horizon}
+n_action_steps: ${eval:'${n_action_steps}+${n_latency_steps}'}
+n_obs_steps: ${n_obs_steps}
+num_inference_steps: ${num_inference_steps}
+

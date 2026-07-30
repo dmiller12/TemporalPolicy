@@ -1,0 +1,3 @@
+_target_: temporal_policy.interpolants.interpolants.LinearForecastInterpolant
+_recursive_: False
+sde_epsilon_coefficient: 1.0

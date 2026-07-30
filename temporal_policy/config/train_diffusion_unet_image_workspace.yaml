@@ -1,0 +1,43 @@
+defaults:
+  - task: square_image_abs
+  - ema: ema
+  - monitoring
+  - data_loader/image@_global_
+  - training: training
+  - optimizer: adam
+  - policy: diffusion_policy
+  - override policy/inner_model: unet
+  - override policy/obs_encoder: multi_image_obs_encoder
+  - _self_
+
+name: train_diffusion_unet_image
+_target_: temporal_policy.workspace.train_workspace.TrainWorkspace
+
+task_name: ${task.name}
+shape_meta: ${task.shape_meta}
+exp_name: "default"
+
+# checks if coupling key provided
+has_coupling: ${eval:'${oc.select:coupling,false} != False'}
+action_0_as_obs: True
+
+policy:
+  inner_model:
+    diffusion_step_embed_dim: 128
+
+horizon: 16
+n_obs_steps: 2
+n_action_steps: 8
+n_latency_steps: 0
+dataset_obs_steps: ${n_obs_steps}
+num_inference_steps: 100
+
+checkpoint:
+  topk:
+    monitor_key: test_mean_score
+    mode: max
+    k: 3
+    format_str: 'epoch={epoch:04d}-test_mean_score={test_mean_score:.3f}.ckpt'
+  save_last_ckpt: True
+  save_last_snapshot: False
+

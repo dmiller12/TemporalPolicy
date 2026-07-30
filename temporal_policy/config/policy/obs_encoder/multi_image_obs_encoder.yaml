@@ -1,0 +1,12 @@
+_target_: temporal_policy.model.vision.multi_image_obs_encoder.MultiImageObsEncoder
+shape_meta: ${shape_meta}
+action_0_as_obs: ${action_0_as_obs}
+rgb_model:
+  _target_: temporal_policy.model.vision.model_getter.get_resnet
+  name: resnet18
+  weights: null
+image_shape: ${task.crop_shape}
+use_group_norm: True
+share_rgb_model: False
+num_keypoints: 32
+has_coupling: ${has_coupling}

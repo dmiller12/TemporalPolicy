@@ -1,0 +1,10 @@
+_target_: temporal_policy.model.diffusion.conditional_unet1d.ConditionalUnet1D
+input_dim: null # determined at runtime
+output_dim: null # determined at runtime
+global_cond_dim: null # determined from obs_encoder in python
+diffusion_step_embed_dim: 256
+down_dims: [512, 1024, 2048]
+kernel_size: 5
+n_groups: 8
+cond_predict_scale: True
+use_initial: False

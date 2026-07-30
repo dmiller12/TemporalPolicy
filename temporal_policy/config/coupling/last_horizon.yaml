@@ -1,0 +1,3 @@
+
+_target_: temporal_policy.couplings.coupling.LastHorizon
+action_dim: ${task.shape_meta.action.shape[0]}

@@ -1,0 +1,3 @@
+_target_: temporal_policy.model.diffusion.passthrough_obs_encoder.PassThrough
+input_shape: ${task.shape_meta.obs}
+has_coupling: ${has_coupling}

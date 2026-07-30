@@ -1,0 +1,2 @@
+_target_: temporal_policy.model.diffusion.scaling.Epsilon
+_recursive_: False

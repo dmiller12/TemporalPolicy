@@ -1,0 +1,5 @@
+_target_: temporal_policy.common.distributions.RandUniform
+_recursive_: False
+min_value: 0
+max_value: 1
+device: ${training.device}
