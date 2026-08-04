@@ -26,8 +26,6 @@ policy:
     use_initial: True
     residual_initial: False
     down_dims: [256, 512]
-    # down_dims: [512, 1024, 2048]
-    dropout_p: 0.0
 
   inference_sde_epsilon_coefficient: 0.0
 

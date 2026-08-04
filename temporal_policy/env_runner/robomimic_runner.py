@@ -743,12 +743,6 @@ class RobomimicRunner(BaseRunner):
             value = np.mean(value)
             log_data[name] = float(value)
 
-        # WARN: remove after use
-        # actions_array = np.array(all_actions)
-        # np.save("gen_actions.npy", actions_array)
-        # states_array = np.array(all_state)
-        # np.save("states.npy", states_array)
-
         return log_data
 
     def close(self):
