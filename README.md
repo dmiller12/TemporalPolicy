@@ -2,6 +2,8 @@
 
 Provides implementation for Temporal Policy. See the associated [Project Page](https://dmiller12.github.io/TemporalPolicyWebpage/)
 
+![Temporal Policy Overview](media/overview.png)
+
 ## Installation
 ```bash
 uv sync
