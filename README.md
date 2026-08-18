@@ -65,7 +65,7 @@ This will create a directory in format `data/outputs/yyyy.mm.dd/hh.mm.ss_<method
 
 Configs are provided for temporal policy, diffusion policy, and conditional flow matching 
 
-### 🆕 Evaluate Pre-trained Checkpoints
+### Evaluate Pre-trained Checkpoints
 
 Run the evaluation script:
 ```console
@@ -77,3 +77,17 @@ This repository is released under the MIT license. See [LICENSE](LICENSE) for ad
 
 ## Acknowledgement
 * Codebase is derived from [Diffusion Policy](https://github.com/real-stanford/diffusion_policy).
+
+## Citation
+
+```bibtex
+@misc{miller2026temporalpolicyhistoryinitializedaction,
+      title={Temporal Policy: History-Initialized Action Generation for Robotic Learning from Demonstration}, 
+      author={Dylan Miller and Martin Jagersand},
+      year={2026},
+      eprint={2607.29482},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2607.29482}, 
+}
+```
